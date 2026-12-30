@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Last Wall: Samurai Defense</string>
+    <string name="title_activity_main">Last Wall: Samurai Defense</string>
+    <string name="package_name">com.hanane.lastwall</string>
+    <string name="custom_url_scheme">com.hanane.lastwall</string>
+</resources>
