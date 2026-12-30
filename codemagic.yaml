@@ -14,9 +14,9 @@ workflows:
     scripts:
       - name: Install dependencies
         script: |
+          export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"; nvm install 24; nvm use 24; node -v
           npm ci || npm install
-      - name: Sync Capacitor
-        script: npx cap sync android
+          npx cap sync android
       - name: Build release AAB
         script: |
           cd android
@@ -34,7 +34,7 @@ workflows:
     environment:
       xcode: latest
       cocoapods: default
-      node: 20
+      node: 24
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.Hanane.Lastwall
@@ -45,9 +45,8 @@ workflows:
     scripts:
       - name: Install dependencies
         script: |
+          export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"; nvm install 24; nvm use 24; node -v
           npm ci || npm install
-      - name: Sync Capacitor
-        script: |
           if [ ! -d ios ]; then npx cap add ios; fi
           npx cap sync ios
       - name: Set up code signing
