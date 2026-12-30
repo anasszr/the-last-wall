@@ -1,0 +1,24 @@
+{
+	"appId": "com.hanane.lastwall",
+	"appName": "Last Wall: Samurai Defense",
+	"webDir": "www",
+	"backgroundColor": "#87bfe8",
+	"ios": {
+		"contentInset": "never"
+	},
+	"android": {
+		"allowMixedContent": false
+	},
+	"plugins": {
+		"SplashScreen": {
+			"launchShowDuration": 800,
+			"backgroundColor": "#87bfe8",
+			"showSpinner": false
+		},
+		"StatusBar": {
+			"style": "DARK",
+			"backgroundColor": "#00000000",
+			"overlaysWebView": true
+		}
+	}
+}
