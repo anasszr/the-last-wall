@@ -8,7 +8,7 @@ workflows:
     instance_type: linux_x2
     environment:
       java: 17
-      node: 20
+      node: 24
       groups:
         - android_signing   # CM_KEYSTORE, CM_KEYSTORE_PASSWORD, CM_KEY_ALIAS, CM_KEY_PASSWORD
     scripts:
