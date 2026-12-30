@@ -1,0 +1,71 @@
+# Codemagic workflows for Last Wall: Samurai Defense
+# Push this mobile/ folder to a git repo, connect it in Codemagic, add signing
+# credentials in Codemagic UI (never commit secrets/keystores here).
+workflows:
+  android-release:
+    name: Android Release (AAB)
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      java: 17
+      node: 20
+      groups:
+        - android_signing   # CM_KEYSTORE, CM_KEYSTORE_PASSWORD, CM_KEY_ALIAS, CM_KEY_PASSWORD
+    scripts:
+      - name: Install dependencies
+        script: |
+          npm ci || npm install
+      - name: Sync Capacitor
+        script: npx cap sync android
+      - name: Build release AAB
+        script: |
+          cd android
+          ./gradlew bundleRelease
+    artifacts:
+      - android/app/build/outputs/**/*.aab
+      - android/app/build/outputs/**/*.apk
+
+  ios-release:
+    name: iOS Release (TestFlight)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: codemagic   # name of App Store Connect API key integration
+    environment:
+      xcode: latest
+      cocoapods: default
+      node: 20
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.Hanane.Lastwall
+      vars:
+        XCODE_WORKSPACE: "ios/App/App.xcodeproj"
+        XCODE_SCHEME: "App"
+        APP_STORE_APP_ID: "6853883815"
+    scripts:
+      - name: Install dependencies
+        script: |
+          npm ci || npm install
+      - name: Sync Capacitor
+        script: |
+          if [ ! -d ios ]; then npx cap add ios; fi
+          npx cap sync ios
+      - name: Set up code signing
+        script: |
+          keychain initialize
+          keychain add-certificates
+          xcode-project use-profiles
+          sed -i '' 's/iOS Distribution/Apple Distribution/g' /Users/builder/export_options.plist
+      - name: Build IPA
+        script: |
+          set -o pipefail
+          sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $BUILD_NUMBER;/g" ios/App/App.xcodeproj/project.pbxproj
+          xcodebuild -project "$XCODE_WORKSPACE" -scheme "$XCODE_SCHEME" -configuration Release -archivePath build/ios/xcarchive/App.xcarchive archive CODE_SIGN_STYLE=Manual 2>&1 | grep -E 'error:|ARCHIVE|EXPORT|BUILD' | tail -50
+          mkdir -p build/ios/ipa
+          xcodebuild -exportArchive -archivePath build/ios/xcarchive/App.xcarchive -exportOptionsPlist /Users/builder/export_options.plist -exportPath build/ios/ipa 2>&1 | grep -E 'error:|ARCHIVE|EXPORT|BUILD' | tail -50
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

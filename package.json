@@ -1,0 +1,30 @@
+{
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/app": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@capacitor/preferences": "^9.0.0",
+    "@capacitor/splash-screen": "^9.0.0",
+    "@capacitor/status-bar": "^9.0.0",
+    "@capacitor-community/admob": "^9.1.2"
+  },
+  "description": "Last Wall: Samurai Defense \u2014 Capacitor shell for iOS + Android",
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "typescript": "^5.0.0"
+  },
+  "name": "last-wall-samurai-defense",
+  "private": true,
+  "scripts": {
+    "assets": "capacitor-assets generate --iconBackgroundColor '#87bfe8' --splashBackgroundColor '#87bfe8'",
+    "open:android": "cap open android",
+    "open:ios": "cap open ios",
+    "sync": "cap sync",
+    "sync:android": "cap sync android",
+    "sync:ios": "cap sync ios"
+  },
+  "version": "1.0.0"
+}
